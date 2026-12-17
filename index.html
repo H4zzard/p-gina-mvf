@@ -29,6 +29,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add("js-delay");</script>
   </head>
 
   <body>
@@ -78,11 +79,23 @@
             preservar delay, eventos, rastreamento e regras de exibição.
           -->
         </div>
+
+        <div class="unlock-notice" id="unlock-notice" role="status" aria-live="polite">
+          <span class="unlock-notice__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <p class="unlock-notice__text">
+            <span id="unlock-message">Assista à aula: a página completa será liberada em</span>
+            <strong id="unlock-timer" class="unlock-notice__timer">2:00</strong>
+          </p>
+        </div>
       </section>
 
       <!-- ============================================================
            NOVAS SEÇÕES (abaixo da VSL e do botão da VSL)
+           Ficam ocultas e são liberadas 2 minutos após a abertura da página.
            ============================================================ -->
+      <div id="delayed-content" class="delayed-content">
 
       <!-- 1. Contraste: o que não funciona -->
       <section class="lp-section problem" aria-labelledby="problem-title" data-reveal>
@@ -405,6 +418,7 @@
 
         <a class="back-to-vsl" href="#hero-title">Assistir à aula agora</a>
       </section>
+      </div>
     </main>
 
     <footer class="site-footer">

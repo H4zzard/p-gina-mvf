@@ -1518,3 +1518,94 @@ canvas {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   LIBERAÇÃO APÓS 2 MINUTOS
+   O conteúdo abaixo da VSL só fica oculto quando o JS está ativo (classe js-delay).
+   ========================================================================== */
+
+.js-delay .delayed-content:not(.is-unlocked) {
+  display: none;
+}
+
+.delayed-content.is-unlocked {
+  animation: unlock-in 0.8s ease;
+}
+
+@keyframes unlock-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.unlock-notice {
+  display: none;
+  width: 100%;
+  max-width: 31rem;
+  min-width: 0;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.25rem auto 0;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(128, 3, 33, 0.2);
+  border-radius: 0.9rem;
+  box-shadow: 0 0.6rem 1.6rem rgba(65, 26, 34, 0.08);
+}
+
+.js-delay .unlock-notice {
+  display: flex;
+}
+
+.unlock-notice__icon {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--white);
+  background: var(--burgundy);
+  border-radius: 50%;
+}
+
+.unlock-notice__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.unlock-notice__text {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(0.86rem, 2.8vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.unlock-notice__timer {
+  display: inline-block;
+  margin-left: 0.2rem;
+  color: var(--burgundy);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.unlock-notice.is-done .unlock-notice__icon {
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delayed-content.is-unlocked {
+    animation: none;
+  }
+}

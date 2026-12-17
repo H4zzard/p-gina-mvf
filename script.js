@@ -102,3 +102,66 @@
     observer.observe(target);
   });
 })();
+
+/* Liberação da página completa 2 minutos após a abertura. */
+(function () {
+  "use strict";
+
+  const UNLOCK_DELAY_MS = 2 * 60 * 1000;
+  const STORAGE_KEY = "mvf_unlock_at";
+  const content = document.querySelector("#delayed-content");
+  const notice = document.querySelector("#unlock-notice");
+  const timer = document.querySelector("#unlock-timer");
+  const message = document.querySelector("#unlock-message");
+
+  if (!content) {
+    return;
+  }
+
+  // Guarda o horário de liberação: recarregar a página não reinicia a contagem.
+  let unlockAt = 0;
+  try {
+    unlockAt = Number(window.localStorage.getItem(STORAGE_KEY)) || 0;
+    if (!unlockAt) {
+      unlockAt = Date.now() + UNLOCK_DELAY_MS;
+      window.localStorage.setItem(STORAGE_KEY, String(unlockAt));
+    }
+  } catch (error) {
+    unlockAt = Date.now() + UNLOCK_DELAY_MS;
+  }
+
+  // Para revisar localmente sem esperar: adicione ?liberar=1 ao endereço.
+  if (new URLSearchParams(window.location.search).get("liberar") === "1") {
+    unlockAt = Date.now();
+  }
+
+  function unlock() {
+    content.classList.add("is-unlocked");
+
+    if (notice && message && timer) {
+      notice.classList.add("is-done");
+      message.textContent = "Página liberada! Role para baixo e veja tudo o que preparamos.";
+      timer.style.display = "none";
+    }
+  }
+
+  function tick() {
+    const remaining = unlockAt - Date.now();
+
+    if (remaining <= 0) {
+      unlock();
+      return;
+    }
+
+    if (timer) {
+      const totalSeconds = Math.ceil(remaining / 1000);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      timer.textContent = minutes + ":" + seconds;
+    }
+
+    window.setTimeout(tick, 250);
+  }
+
+  tick();
+})();
