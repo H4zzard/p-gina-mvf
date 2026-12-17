@@ -165,3 +165,54 @@
 
   tick();
 })();
+
+/* Pitch: botão de compra e garantia aparecem aos 13:50 de vídeo assistido.
+   Usa a função oficial do player VTurb (v4), que conta o tempo de reprodução,
+   ou seja, só começa a contar depois que a pessoa dá play. */
+(function () {
+  "use strict";
+
+  const PITCH_SECONDS = 13 * 60 + 50; // 830 segundos
+  const HIDDEN_SELECTORS = [".esconder"];
+  const player = document.querySelector("vturb-smartplayer");
+  let configured = false;
+
+  function showNow() {
+    document.querySelectorAll(HIDDEN_SELECTORS.join(",")).forEach(function (el) {
+      el.style.display = "block";
+    });
+  }
+
+  // Para revisar localmente sem assistir até o pitch: adicione ?pitch=1 ao endereço.
+  if (new URLSearchParams(window.location.search).get("pitch") === "1") {
+    showNow();
+    return;
+  }
+
+  if (!player) {
+    return;
+  }
+
+  function configure() {
+    if (configured || typeof player.displayHiddenElements !== "function") {
+      return;
+    }
+
+    configured = true;
+    // persist: true -> quem já chegou ao pitch vê o botão direto ao voltar.
+    player.displayHiddenElements(PITCH_SECONDS, HIDDEN_SELECTORS, { persist: true });
+  }
+
+  player.addEventListener("player:ready", configure);
+
+  // O player.js carrega de forma assíncrona e pode ficar pronto antes deste script.
+  configure();
+  let attempts = 0;
+  const poll = window.setInterval(function () {
+    attempts += 1;
+    configure();
+    if (configured || attempts > 120) {
+      window.clearInterval(poll);
+    }
+  }, 500);
+})();
