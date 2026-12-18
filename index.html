@@ -32,35 +32,14 @@
     <script>document.documentElement.classList.add("js-delay");</script>
 
     <!-- ============================================================
-         [PASSO 1] META PIXEL
-         Cole AQUI, logo abaixo desta linha, o código base do Pixel copiado
-         do Gerenciador de Eventos do Meta (começa com <script> !function(f,b,e,v,n,t,s)
-         e termina com </noscript>). Ele dispara o PageView automaticamente.
+         RASTREAMENTO (mesmo script da página daniellereis.com/pv-typemvf6-197-hb)
+         Carrega o Meta Pixel 763555916759877 (+ espelho), o Pixel do TikTok,
+         dispara PageView e InitiateCheckout ao clicar em links da Kiwify,
+         repassa UTMs/sck para o checkout e envia os eventos ao servidor
+         (/collect/event, redirecionado em vercel.json).
+         Não adicione outro código do Meta Pixel aqui: duplicaria os eventos.
          ============================================================ -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '763555916759877');
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=763555916759877&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- [FIM META PIXEL] -->
-
-    <!-- ============================================================
-         [PASSO 2] UTMIFY
-         Cole AQUI os scripts copiados do painel da UTMify
-         (script de UTMs + pixel da UTMify, se o painel fornecer os dois).
-         ============================================================ -->
-
-    <!-- [FIM UTMIFY] -->
+    <script src="https://daniellereis.com/tracking/web.js"></script>
   </head>
 
   <body>
@@ -103,8 +82,8 @@
 
         <div id="checkout-integration" class="checkout-integration">
           <!-- Botão de compra: a classe "esconder" faz ele aparecer só aos 13:50 da VSL.
-               O delay da VTurb fica em script.js (PITCH_SECONDS). O atributo data-checkout
-               ativa o rastreamento do clique (InitiateCheckout no Pixel + repasse de UTMs). -->
+               O delay da VTurb fica em script.js (PITCH_SECONDS). O InitiateCheckout e o
+               repasse de UTMs são feitos pelo tracking/web.js ao clicar em links da Kiwify. -->
           <div class="cta-wrap esconder">
           <a class="cta-button" href="https://pay.kiwify.com.br/fnDJq2Q" rel="noopener" data-checkout>
             <span class="cta-button__label">Ative o sistema agora</span>
@@ -475,7 +454,7 @@
       </p>
     </footer>
 
-    <!-- Meta Pixel e UTMify ficam no <head> (veja [PASSO 1] e [PASSO 2]). -->
+    <!-- O rastreamento fica no <head> (tracking/web.js). -->
     <script src="script.js"></script>
   </body>
 </html>
