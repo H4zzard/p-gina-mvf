@@ -218,7 +218,7 @@
 })();
 
 /* Rastreamento do clique no botão de compra (links com data-checkout):
-   1) dispara o evento personalizado CliqueBotaoCompra no Meta Pixel;
+   1) dispara InitiateCheckout no Meta Pixel;
    2) repassa para o checkout as UTMs/parâmetros de anúncio da URL da página,
       sem sobrescrever o que a UTMify já tiver adicionado ao link. */
 (function () {
@@ -253,10 +253,9 @@
 
     link.href = withTrackingParams(link.href);
 
-    // Evento personalizado: o InitiateCheckout oficial já é disparado pelo checkout da Kiwify.
-    // Disparar aqui também faria cada clique contar duas vezes no Pixel.
+    // InitiateCheckout no clique do botão de compra.
     if (typeof window.fbq === "function") {
-      window.fbq("trackCustom", "CliqueBotaoCompra");
+      window.fbq("track", "InitiateCheckout");
     }
   });
 })();
