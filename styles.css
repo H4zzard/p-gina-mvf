@@ -227,11 +227,9 @@ canvas {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  /* Altura livre e sem corte: o botão da VTurb (tipo "fora do vídeo")
-     é inserido logo abaixo do player, dentro deste container. */
-  min-height: 0;
-  overflow: visible;
-  background: transparent;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #171312;
   border-radius: 0.72rem;
   isolation: isolate;
 }
@@ -1738,4 +1736,9 @@ canvas {
   :is(.checkout-integration, .lp-section) a.cta-button::before {
     animation: none;
   }
+}
+
+/* Segurança: se o botão nativo da VTurb ainda estiver ativo no painel, ele não aparece. */
+.mvf-cta {
+  display: none !important;
 }
