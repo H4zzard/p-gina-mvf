@@ -198,9 +198,15 @@
       return;
     }
 
-    configured = true;
     // persist: true -> quem já chegou ao pitch vê o botão direto ao voltar.
-    player.displayHiddenElements(PITCH_SECONDS, HIDDEN_SELECTORS, { persist: true });
+    // O método pode existir antes de o player terminar de iniciar e lançar erro;
+    // nesse caso tentamos de novo no próximo ciclo em vez de desistir.
+    try {
+      player.displayHiddenElements(PITCH_SECONDS, HIDDEN_SELECTORS, { persist: true });
+      configured = true;
+    } catch (error) {
+      configured = false;
+    }
   }
 
   player.addEventListener("player:ready", configure);
