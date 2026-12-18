@@ -30,6 +30,37 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <script>document.documentElement.classList.add("js-delay");</script>
+
+    <!-- ============================================================
+         [PASSO 1] META PIXEL
+         Cole AQUI, logo abaixo desta linha, o código base do Pixel copiado
+         do Gerenciador de Eventos do Meta (começa com <script> !function(f,b,e,v,n,t,s)
+         e termina com </noscript>). Ele dispara o PageView automaticamente.
+         ============================================================ -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '763555916759877');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=763555916759877&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- [FIM META PIXEL] -->
+
+    <!-- ============================================================
+         [PASSO 2] UTMIFY
+         Cole AQUI os scripts copiados do painel da UTMify
+         (script de UTMs + pixel da UTMify, se o painel fornecer os dois).
+         ============================================================ -->
+
+    <!-- [FIM UTMIFY] -->
   </head>
 
   <body>
@@ -71,16 +102,11 @@
         </div>
 
         <div id="checkout-integration" class="checkout-integration">
-          <!--
-            BOTÃO VTURB / CHECKOUT
-
-            Cole aqui o código original do botão gerenciado pela VTurb.
-            O ponto de integração fica obrigatoriamente abaixo da VSL para
-            preservar delay, eventos, rastreamento e regras de exibição.
-          -->
-          <!-- Botão de compra: classe "esconder" = só aparece aos 13:50 da VSL (ver script.js) -->
+          <!-- Botão de compra: a classe "esconder" faz ele aparecer só aos 13:50 da VSL.
+               O delay da VTurb fica em script.js (PITCH_SECONDS). O atributo data-checkout
+               ativa o rastreamento do clique (InitiateCheckout no Pixel + repasse de UTMs). -->
           <div class="cta-wrap esconder">
-          <a class="cta-button" href="https://pay.kiwify.com.br/fnDJq2Q" rel="noopener">
+          <a class="cta-button" href="https://pay.kiwify.com.br/fnDJq2Q" rel="noopener" data-checkout>
             <span class="cta-button__label">Ative o sistema agora</span>
             <span class="cta-button__sub">Acesso imediato · Garantia de 7 dias</span>
           </a>
@@ -425,7 +451,7 @@
         </div>
 
         <div class="cta-wrap cta-wrap--bottom">
-          <a class="cta-button" href="https://pay.kiwify.com.br/fnDJq2Q" rel="noopener">
+          <a class="cta-button" href="https://pay.kiwify.com.br/fnDJq2Q" rel="noopener" data-checkout>
               <span class="cta-button__label">Ative o sistema agora</span>
               <span class="cta-button__sub">Acesso imediato · Garantia de 7 dias</span>
             </a>
@@ -449,12 +475,7 @@
       </p>
     </footer>
 
-    <!--
-      SCRIPTS DE RASTREAMENTO
-
-      Adicione aqui, sem duplicação, os códigos oficiais de Meta Pixel, UTMify,
-      Google Tag Manager/Analytics e demais integrações comerciais.
-    -->
+    <!-- Meta Pixel e UTMify ficam no <head> (veja [PASSO 1] e [PASSO 2]). -->
     <script src="script.js"></script>
   </body>
 </html>
